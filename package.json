@@ -1,0 +1,13 @@
+{
+  "name": "OpenClaw Codespaces",
+  "version": "1.0.0",
+  "description": "OpenClaw deployed on GitHub Codespaces",
+  "main": "index.js",
+  "scripts": {
+    "start": "openclaw gateway start --port 8080",
+    "dev": "openclaw gateway start --port 8080 --verbose"
+  },
+  "keywords": ["openclaw", "ai", "assistant"],
+  "author": "",
+  "license": "MIT"
+}

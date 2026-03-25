@@ -1,0 +1,45 @@
+# OpenClaw 配置文件
+# GitHub Codespaces 方案
+
+gateway:
+  port: 8080
+  host: 0.0.0.0
+  verbose: true
+
+# 模型配置
+models:
+  providers:
+    # SiliconFlow（免费模型）
+    siliconflow:
+      baseUrl: https://api.siliconflow.cn/v1
+      apiKey: ${SILICONFLOW_API_KEY}
+      api: openai-completions
+      models:
+        - id: Qwen/Qwen3-8B
+          name: Qwen3 8B (Free)
+          cost:
+            input: 0
+            output: 0
+        - id: deepseek-ai/DeepSeek-R1-0528-Qwen3-8B
+          name: DeepSeek R1 Qwen3 8B (Free)
+          cost:
+            input: 0
+            output: 0
+
+  defaults:
+    model: siliconflow/Qwen/Qwen3-8B
+
+# Agent 配置
+agents:
+  defaults:
+    thinking: medium
+    model:
+      fallbacks:
+        - siliconflow/Qwen/Qwen3-8B
+        - siliconflow/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B
+
+# Channel 配置（根据需要添加）
+# channels:
+#   telegram:
+#     - token: ${TELEGRAM_BOT_TOKEN}
+#       name: "Telegram Bot"
